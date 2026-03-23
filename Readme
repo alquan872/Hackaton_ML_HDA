@@ -1,0 +1,18 @@
+# Preprint Publication Prediction
+
+Predicting whether a scientific preprint will be published in a peer-reviewed journal, using a stacked embedding approach that combines DistilBERT semantic embeddings on the abstract and TF-IDF lexical features on the discussion and conclusion sections.
+
+Labels are binary: `1` = published, `0` = not published. The competition metric is **AUC-ROC**.
+
+
+## Repository Structure
+
+The project is split into 5 scripts, each with a single responsibility:
+
+| File | Purpose |
+|---|---|
+| `preprocessing.py` | Cleans raw text fields (abstract, discussion, conclusion) and merges metadata with labels |
+| `distilbert_embeddings.py` | Extracts DistilBERT embeddings from the abstract |
+| `tfidf_features.py` | Builds TF-IDF vectors from the discussion and conclusion sections |
+| `merge_features.py` | Stacks DistilBERT embeddings and TF-IDF vectors into a single feature matrix |
+| `predict.py` | Trains a Logistic Regression classifier and generates predictions on the test set |
